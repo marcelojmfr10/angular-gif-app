@@ -1,59 +1,46 @@
-# GifsApp
+# 03-gifs-app
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.2.
+Buscador de GIFs (Giphy) con tendencias, búsqueda e historial.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular 19.0.0
+- TypeScript 5.6.2
+- Tailwind CSS 4.1.8
+- RxJS 7.8.0
 
-```bash
-ng serve
-```
+## Arquitectura
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Organización por feature (`gifs/`). Layout `dashboard` con rutas hijas lazy (`loadComponent`).
+- Flujo: página → `GifsService` (HttpClient) → `GifMapper` → componentes.
 
-## Code scaffolding
+### Estructura
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Ruta | Contenido |
+|---|---|
+| `src/app/gifs/pages/` | dashboard, trending, search, history |
+| `src/app/gifs/components/` | side-menu y gif-list |
+| `src/app/gifs/services/` | `gifs.service.ts`: consumo de Giphy |
+| `src/app/gifs/mapper/` | Respuesta Giphy → `Gif` |
+| `src/app/shared/` | Estado de scroll |
+| `src/environments/` | URL y API key de Giphy |
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Puesta en marcha
 
 ```bash
-ng build
+pnpm install
+pnpm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Scripts
 
-## Running unit tests
+| Comando | Ejecuta |
+|---|---|
+| `pnpm start` | `ng serve` |
+| `pnpm run build` | `ng build` |
+| `pnpm run watch` | `ng build --watch --configuration development` |
+| `pnpm test` | `ng test` |
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Notas
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- La API key de Giphy va en `src/environments/`.
